@@ -731,6 +731,9 @@ footer {
 }
 
 .footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   font-family: 'Rajdhani', sans-serif;
   font-size: 1rem;
   font-weight: 700;
@@ -1503,16 +1506,20 @@ nav.is-hidden { transform: translateY(-100%); }
 .nav-links a[data-accent].is-current .nav-num { color: var(--accent); }
 .nav-links a.is-active, .nav-links a.is-current { color: var(--text); }
 
-.nav-logo-mark {
-  width: 22px; height: 22px;
-  display: grid; place-items: center;
-  border: 1px solid var(--border-hi);
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 0.7rem;
-  font-weight: 700;
-  transition: border-color 0.3s, transform 0.5s var(--ease-out), background 0.3s;
+.nav-logo-mark,
+.footer-logo-mark {
+  flex: none;
+  background: currentColor;
+  -webkit-mask: url('media/null-icon.svg') center / contain no-repeat;
+  mask: url('media/null-icon.svg') center / contain no-repeat;
 }
-.nav-logo:hover .nav-logo-mark { transform: rotate(90deg); border-color: var(--live-accent); }
+.nav-logo-mark {
+  width: 28px; height: 28px;
+  transition: transform 0.5s var(--ease-out), background 0.3s;
+}
+.footer-logo-mark { width: 22px; height: 22px; }
+/* The mark has 180 degree symmetry, so a half turn lands back on itself. */
+.nav-logo:hover .nav-logo-mark { transform: rotate(180deg); background: var(--live-accent); }
 
 .nav-burger { background: none; border: 0; }
 .nav-burger.is-open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
